@@ -88,8 +88,10 @@ section.block .wrap { padding-block: clamp(56px, 8vw, 96px); }
   background: radial-gradient(60% 80% at 15% 0%, rgba(54, 224, 138, .07), transparent 70%), var(--night); border-bottom: 1px solid var(--line); }
 .media .eyebrow { color: var(--tint); }
 .media h2 { margin-bottom: 18px; }
-.media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
-@media (max-width: 1000px) { .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.media-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+.media-grid > .svc { grid-column: span 2; }
+.media-grid > .svc:nth-child(4) { grid-column: 2 / span 2; }
+@media (max-width: 1000px) { .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .media-grid > .svc, .media-grid > .svc:nth-child(4) { grid-column: auto; } }
 @media (max-width: 560px) { .media-grid { grid-template-columns: 1fr; } }
 .svc { position: relative; padding: 30px 28px 32px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; min-width: 0;
   background: linear-gradient(160deg, color-mix(in srgb, var(--tint) 9%, var(--deep)), var(--night) 80%); }
@@ -183,11 +185,6 @@ html.calm *, html.calm *::before, html.calm *::after { animation-play-state: pau
           <h3>Home cinema and sound</h3>
           <p>Speakers, soundbars and home audio connected and working together.</p>
         </article>
-        <article class="svc">
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M28 6l6 6-18 18H10v-6z"/><path d="M24 10l6 6"/></svg>
-          <h3>Design</h3>
-          <p>Logos, email signatures, websites and artwork that match your business.</p>
-        </article>
       </div>
     </div>
   </section>
@@ -210,7 +207,7 @@ html.calm *, html.calm *::before, html.calm *::after { animation-play-state: pau
   </section>
   <section class="listen" id="listen" aria-labelledby="listen-h">
     <div class="wrap">
-      <p class="eyebrow">Listen and follow</p>
+      <p class="eyebrow">Listen</p>
       <h2 id="listen-h">Find our music on</h2>
       <div class="services" id="services"></div>
     </div>
