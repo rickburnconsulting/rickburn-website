@@ -75,6 +75,7 @@ h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 4vw, 
 .tracks.videos iframe.video { max-width: none; }
 .track.embed iframe.video { aspect-ratio: 16 / 9; height: auto; max-width: 720px; }
 .track.embed .t-note { margin: 0 0 10px; }
+.reels { display: grid; gap: 48px; }
 .mv { margin: 0; max-width: 960px; }
 .mv video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: var(--deep); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
 .mv figcaption { margin-top: 14px; }
@@ -200,24 +201,28 @@ html.calm *, html.calm *::before, html.calm *::after { animation-play-state: pau
       <p class="eyebrow">Music</p>
       <h2 id="sound-h">Soundtracks</h2>
       <p class="sub">Examples of original music suitable for film, TV, games, documentaries and adverts.</p>
-      <ul class="tracks" id="soundtracks"></ul>
-    </div>
-  </section>
-
-  <section class="list" aria-labelledby="videos-h">
-    <div class="wrap">
-      <h2 id="videos-h">Music videos</h2>
-      <p class="sub">Our music brought to the screen.</p>
-      <figure class="mv">
-        <video controls preload="none" playsinline poster="video/here-there-were-oceans.jpg">
-          <source src="video/here-there-were-oceans.mp4" type="video/mp4">
-        </video>
-        <figcaption>
-          <p class="t-name">Here There Were Oceans</p>
-          <p class="t-note">From The Last Breath</p>
-          <p class="credit">Music, concept and art direction by Rick Burn</p>
-        </figcaption>
-      </figure>
+      <div class="reels">
+        <figure class="mv">
+          <video controls preload="none" playsinline poster="video/here-there-were-oceans.jpg">
+            <source src="video/here-there-were-oceans.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <p class="t-name">Here There Were Oceans</p>
+            <p class="t-note">From The Last Breath</p>
+            <p class="credit">Music, concept and art direction by Rick Burn</p>
+          </figcaption>
+        </figure>
+        <figure class="mv">
+          <video controls preload="none" playsinline poster="video/sonar-symphony-closing-the-distance.jpg">
+            <source src="video/sonar-symphony-closing-the-distance.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            <p class="t-name">Closing The Distance</p>
+            <p class="t-note">From Sonar Symphony</p>
+            <p class="credit">Music, concept and art direction by Rick Burn</p>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -290,10 +295,7 @@ var TRACKS = {
     { heading: "Mixed Genres: Eastern and Heavy Rock", title: "Eastern Dreams", note: "From Faultlines", file: "audio/faultlines-eastern-dreams.mp3" },
     { heading: "Epic Show Tunes", title: "The Pale Grey Dot", note: "Finale · from The Last Breath", file: "audio/the-last-breath-the-pale-grey-dot.mp3" }
   ],
-  soundtracks: [
-    { title: "Closing The Distance", note: "From Sonar Symphony", file: "audio/sonar-symphony-closing-the-distance.mp3" },
-    { title: "Here There Were Oceans", note: "From The Last Breath", file: "audio/the-last-breath-here-there-were-oceans.mp3" }
-  ]
+  soundtracks: []   // now the two videos in the Soundtracks section
 };
 
 (function () {
@@ -352,7 +354,6 @@ var TRACKS = {
     });
   }
   render('songs', TRACKS.songs, 'Music tracks');
-  render('soundtracks', TRACKS.soundtracks, 'Soundtracks');
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Hero: a glowing level meter, bars rising and falling like a mixer's
